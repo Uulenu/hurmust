@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 test('learning categories, courses, PDFs and responsive accessibility',async({page,request},testInfo)=>{
  test.setTimeout(120000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- for(const route of ['/','/categories/humanities','/categories/languages','/courses/society','/courses/psychology','/courses/public-relations','/courses/tourism','/courses/korean']){
+ for(const route of ['/','/categories/humanities','/categories/languages','/courses/society','/courses/psychology','/courses/public-relations','/courses/tourism','/courses/korean','/saved','/privacy']){
   const response=await page.goto(route);expect(response?.status()).toBe(200);
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),route).toBe(false);

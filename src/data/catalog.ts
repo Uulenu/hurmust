@@ -44,5 +44,5 @@ export const scenarios = [
  {id:'school',title:'Сургуулийн дээрэлхэлт',description:'Би сургуулийн сурагч. Ангийнхан намайг дээрэлхдэг, хэнд ч хэлэхээс айж байна.',category:'Дээрэлхэлт',location:'school',age:'child'},
  {id:'complaint',title:'ХЭҮК-т гомдол гаргах',description:'Хүний эрхийн асуудлаар ХЭҮК-т гомдол гаргахдаа юу бэлдэх вэ?',category:'Төрийн байгууллагатай холбоотой',location:'authority',age:'adult'}
 ];
-export const disclaimer='HURMUST нь хууль зүйн албан ёсны дүгнэлт гаргахгүй. Нөхцөл байдлыг эрх бүхий байгууллага, хуульч эцэслэн үнэлнэ.';
+export const disclaimer='Humanities360° нь хууль зүйн албан ёсны дүгнэлт гаргахгүй. Нөхцөл байдлыг эрх бүхий байгууллага, хуульч эцэслэн үнэлнэ.';
 export function rightProvisions(id:string){ const topic=id==='online'?'privacy':id==='discrimination'?'equality':id; return provisions.filter(p=>p.status==='ACTIVE'&&p.relatedTopics.includes(topic)); }

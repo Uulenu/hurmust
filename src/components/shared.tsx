@@ -25,7 +25,7 @@ export function LawCard({provision:p,compact=false}:{provision:LegalProvision;co
  return <article className={`law-card ${compact?'compact':''}`}>
   <div className="law-card-top"><span className="tag">{ruleNames[p.ruleType]}</span><Button variant="ghost" className="icon-button" onClick={toggle} aria-label={saved?'Заалтын хадгалалтыг цуцлах':'Заалтыг хадгалах'} aria-pressed={saved}><Bookmark size={18} fill={saved?'currentColor':'none'}/></Button></div>
   <p className="law-name">{p.lawName}</p><Link prefetch={false} href={`/laws/${p.id}`} className="citation">{p.referenceLabel}<ArrowUpRight size={20}/></Link>
-  <p className="summary">{p.plainLanguageSummary}</p><span className="explanation-label">HURMUST-ийн хялбаршуулсан тайлбар</span>
+  <p className="summary">{p.plainLanguageSummary}</p><span className="explanation-label">Humanities360°-ийн хялбаршуулсан тайлбар</span>
   {!compact&&<div className="tags">{p.relatedTopics.slice(0,3).map(t=><Link prefetch={false} key={t} href={`/rights/${t}`}>{topicNames[t]}</Link>)}</div>}
   <div className="law-card-bottom"><Link prefetch={false} href={`/laws/${p.id}`}>Дэлгэрэнгүй <ArrowUpRight size={14}/></Link><a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Legalinfo <ExternalLink size={13}/></a></div>
   {error&&<p role="alert" className="error">{error}</p>}

@@ -16,7 +16,7 @@ The 24-page society PDF and 10-page psychology PDF are exact copies of the suppl
 
 ## Infrastructure and existing accounts
 
-The existing Next.js project, Vercel project/domain, Supabase client, auth storage, password recovery `/saved` callbacks, tables and migrations are retained. `/saved` still provides existing account and cloud storage controls; existing legal routes and data remain accessible. No database migration is required. Learning pages are server-rendered and need no login. The original legal app's account UI remains distinct from the new learning UI.
+The existing Next.js project, Vercel project/domain, Supabase client, auth storage, password recovery `/saved` callbacks, tables and migrations are retained. `/saved` provides the Humanities360° account screen; `/saved/archive` retains existing saved legal data and cloud controls. Existing legal routes and data remain accessible. No database migration is required. Learning pages are server-rendered and need no login. All pages, including privacy, retained legal tools and not-found pages, share the Humanities360° navigation and branding.
 
 Run `npm ci`, `npm run check`, and `npm run test:browser`. Browser checks cover learning navigation, five course pages, responsive widths, accessibility, PDF byte integrity, headers and download, plus existing legal workflows. Live account integration requires a disposable account via `TEST_QA_FILE`; it is skipped without credentials.
 
