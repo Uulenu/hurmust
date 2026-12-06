@@ -1,3 +1,31 @@
+# Humanities360°
+
+Mongolian learning portal at https://hurmust-app.vercel.app.
+
+## Learning routes
+
+- `/`: home with two categories and five courses.
+- `/categories/humanities`: Нийгэм, хүмүүнлэг (four courses).
+- `/categories/languages`: Хэл (Солонгос хэл).
+- `/courses/society`, `/courses/psychology`: original supplied PDFs, inline reader, separate-window fallback and download.
+- `/courses/public-relations`, `/courses/tourism`, `/courses/korean`: materials forthcoming.
+
+Course and material metadata lives in `src/data/courses.ts`. Add a material there and place its file under `public/materials`. Formats support PDF, PPT and VIDEO; provide a format-appropriate reader when adding non-PDF materials. Do not label unavailable material as ready.
+
+The 24-page society PDF and 10-page psychology PDF are exact copies of the supplied attachments, renamed only for stable URLs. They are public learning resources. Only `/materials/*` allows same-origin framing so the built-in PDF reader works. Application pages retain their existing framing and content security protections.
+
+## Infrastructure and existing accounts
+
+The existing Next.js project, Vercel project/domain, Supabase client, auth storage, password recovery `/saved` callbacks, tables and migrations are retained. `/saved` still provides existing account and cloud storage controls; existing legal routes and data remain accessible. No database migration is required. Learning pages are server-rendered and need no login. The original legal app's account UI remains distinct from the new learning UI.
+
+Run `npm ci`, `npm run check`, and `npm run test:browser`. Browser checks cover learning navigation, five course pages, responsive widths, accessibility, PDF byte integrity, headers and download, plus existing legal workflows. Live account integration requires a disposable account via `TEST_QA_FILE`; it is skipped without credentials.
+
+Next.js and its lint configuration were updated from 16.3.8 to 16.4.5 to address production dependency advisories found during this redesign. Existing environment variables remain managed in Vercel; do not commit environment files.
+
+---
+
+## Original HURMUST documentation
+
 # HURMUST
 
 Live: https://hurmust-app.vercel.app · Public repository: https://github.com/Uulenu/hurmust

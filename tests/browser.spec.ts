@@ -12,7 +12,7 @@ test('routes, wrapping, navigation, keyboard and accessibility',async({page},tes
  await page.goto('/');
  // Safari's default macOS keyboard mode reaches links with Option-Tab.
  await page.keyboard.press(testInfo.project.name.includes('webkit')?'Alt+Tab':'Tab');await expect(page.getByRole('link',{name:'Үндсэн агуулга руу'})).toBeFocused();
- if(testInfo.project.name.startsWith('mobile')){await page.getByRole('button',{name:'Цэс нээх'}).click();await expect(page.getByRole('navigation',{name:'Нэмэлт цэс'})).toBeVisible();await page.getByRole('navigation',{name:'Нэмэлт цэс'}).getByRole('link',{name:'Жишээ нөхцөл'}).click();await expect(page).toHaveURL(/demo/);}
+ await page.getByRole('navigation',{name:'Сургалтын үндсэн цэс'}).getByRole('link',{name:'Хэл',exact:true}).click();await expect(page).toHaveURL(/categories\/languages/);
  await page.goto('/advisor');await page.emulateMedia({reducedMotion:'reduce'});
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();accessibility.push(...results.violations.map(v=>({route:'/advisor',id:v.id,nodes:v.nodes.map(n=>n.target)})));expect(accessibility).toEqual([]);
  expect(failures).toEqual([]);
